@@ -1,0 +1,132 @@
+.faqhead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  margin-left: calc(var(--m)*-1);
+  padding-left: var(--m);
+  border-bottom: 2px solid var(--ink);
+}
+
+.guan {
+  height: min(230px,28*var(--vh));
+  width: auto;
+  align-self: flex-start;
+  margin: 28px 0 -3px 12%;
+  transition: transform .5s cubic-bezier(.3, .9, .3, 1);
+}
+
+.guan.turn {
+  transform: scaleX(-1);
+}
+
+.faq {
+  background: var(--board);
+  padding: calc(14*var(--vh)) var(--m) calc(16*var(--vh));
+  display: grid;
+  grid-template-columns: 29vw 1fr;
+  column-gap: 4vw;
+}
+
+.faq h2 {
+  font-size: clamp(48px,6.2vw,104px);
+}
+
+.faq dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px 56px;
+}
+
+.faq dt {
+  font-weight: 700;
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.faq dd {
+  margin: 0;
+  max-width: 36ch;
+}
+
+.foot {
+  height: calc(100*var(--vh));
+}
+
+.footin {
+  position: fixed;
+  inset: 0;
+  height: calc(100*var(--vh));
+  background: #0a0f17;
+  color: #fff;
+}
+
+.footin canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.footsky {
+  position: absolute;
+  left: var(--m);
+  top: calc(30*var(--vh));
+}
+
+.bye {
+  font: 800 var(--huge)/.9 "Big Shoulders";
+}
+
+.footland {
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  bottom: calc(5*var(--vh));
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+}
+
+.footland p {
+  max-width: 46ch;
+}
+
+@media (max-width: 760px) and (min-height: 481px), (max-width: 1100px) and (orientation: portrait) {
+  .faq {
+    display: block;
+    padding-block: 72px;
+  }
+
+  .faqhead {
+    margin-right: calc(var(--m)*-1);
+  }
+
+  .guan {
+    margin-left: 52vw;
+    margin-top: -20px;
+    height: 170px;
+  }
+
+  .faq dl {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .footland {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footsky {
+    top: calc(18*var(--vh));
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .faq h2 {
+    font-size: 38px;
+  }
+}
