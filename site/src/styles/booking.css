@@ -1,0 +1,469 @@
+.place:not(.year) .sky > :not(.frame):not(.days),
+.place:not(.year) .land > :not(.frame):not(.ground) {
+  opacity: var(--say,1);
+}
+
+.book .huge {
+  position: absolute;
+  left: var(--m);
+  top: calc(var(--head) + 1.5*var(--vh));
+  white-space: nowrap;
+}
+
+.monthnav {
+  position: absolute;
+  right: var(--m);
+  top: calc(var(--head) + 4*var(--vh));
+  display: flex;
+  align-items: center;
+}
+
+.monthnav button {
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  border: 2px solid var(--ink);
+}
+
+.monthnav button:hover:not(:disabled) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.monthnav button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.monthnav output {
+  width: 200px;
+  text-align: center;
+  font: 750 26px/1 "Big Shoulders";
+}
+
+.days {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--m);
+  height: calc(34*var(--vh));
+  border-bottom: 2px solid var(--ink);
+}
+
+.days button {
+  flex: 1 0 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  font-weight: 550;
+}
+
+.days i {
+  display: block;
+  width: calc(100% - 6px);
+  height: calc(.22*18*var(--vh));
+  margin-top: 8px;
+  background: #b9c4bf;
+  transform-origin: 50% 100%;
+  transition: height .4s cubic-bezier(.2, .9, .25, 1.15), background .2s, transform .5s;
+}
+
+.days button:hover i {
+  background: #8fa099;
+}
+
+.days button.in i {
+  height: calc(27*var(--vh));
+  background: var(--roof);
+  transform: skewX(calc(var(--lean, .15)*-30deg));
+}
+
+.days button.in span {
+  transform: translateX(calc(var(--lean, .15)*17*var(--vh)*.5774*1.7));
+  font-weight: 750;
+  transition: transform .5s;
+}
+
+.days button.weekend span {
+  font-weight: 700;
+}
+
+.days button.other {
+  opacity: .55;
+}
+
+.book form {
+  position: absolute;
+  inset: 0;
+  padding: calc(3*var(--vh)) var(--m);
+  display: grid;
+  grid-template-columns: auto auto auto 1fr auto;
+  gap: 0 40px;
+  align-items: end;
+  align-content: center;
+}
+
+.pick {
+  border: 0;
+  padding: 0;
+}
+
+.pick legend,
+.step > span {
+  font-size: 16px;
+  margin-bottom: 8px;
+  padding: 0;
+  display: block;
+}
+
+.seg {
+  display: flex;
+}
+
+.seg button {
+  min-height: 56px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  margin-right: -2px;
+  font-weight: 600;
+}
+
+.seg button[aria-checked=true] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.step div {
+  display: flex;
+  align-items: center;
+  border: 2px solid var(--ink);
+  height: 56px;
+}
+
+.step button {
+  width: 48px;
+  height: 100%;
+  font-size: 24px;
+}
+
+.step button:hover:not(:disabled) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.step button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.step output {
+  width: 36px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  font: 800 48px/1 "Big Shoulders";
+  margin-top: 6px;
+}
+
+/* Both labels share one cell, so the button keeps the box of the longer one. */
+.book .cta {
+  display: inline-grid;
+  place-items: center;
+}
+
+.book .cta span {
+  grid-area: 1/1;
+}
+
+.book .done,
+.book .sent .cta span:not(.done) {
+  visibility: hidden;
+}
+
+.book .sent .done {
+  visibility: visible;
+}
+
+.step > span {
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  grid-column: 1/-1;
+  min-height: 1.45em;
+  margin-top: 14px;
+  text-align: right;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) and (min-width: 761px) and (orientation: landscape) {
+  .book form {
+    grid-template-columns: auto auto auto;
+    gap: 14px 24px;
+    justify-content: start;
+  }
+
+  .sum {
+    text-align: left;
+  }
+
+  /* The two steppers alike, not stretched to their column. */
+  .step div {
+    width: 144px;
+    justify-content: space-between;
+  }
+
+  .note {
+    margin: 0;
+    font-size: 20px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 761px) {
+  .total {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) and (min-height: 481px) and (orientation: landscape) {
+  .days button {
+    font-size: min(16px,1.6vw);
+  }
+
+  .monthnav button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .monthnav output {
+    width: 130px;
+    font-size: 22px;
+  }
+
+  .book .huge {
+    font-size: min(10vw,17*var(--vh));
+  }
+}
+
+@media (max-width: 760px) and (min-height: 481px), (max-width: 1100px) and (orientation: portrait) {
+  .book .huge {
+    top: calc(var(--head) + var(--air));
+    font-size: 14.6vw;
+  }
+
+  .monthnav {
+    left: var(--m);
+    right: var(--m);
+    top: calc(var(--head) + 17vw + 1.8*var(--air));
+    justify-content: space-between;
+  }
+
+  .monthnav button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .days {
+    height: calc(56*var(--vh) - var(--head) - 17vw - 60px - 1.8*var(--air));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .days::-webkit-scrollbar {
+    display: none;
+  }
+
+  .days button {
+    flex: 0 0 44px;
+  }
+
+  .days button.in i {
+    height: calc(24*var(--vh));
+  }
+
+  .days i {
+    height: calc(.22*12*var(--vh));
+  }
+
+  .days button.in i {
+    height: min(18*var(--vh),100% - 34px);
+  }
+
+  .book form {
+    grid-template-columns: 1fr 1fr;
+    gap: min(14px,1.5*var(--vh)) 14px;
+    padding: calc(1.6*var(--vh)) var(--m);
+    align-content: start;
+  }
+
+  .pick {
+    grid-column: 1/-1;
+  }
+
+  .pick legend {
+    display: none;
+  }
+
+  .seg button {
+    flex: 1;
+    padding: 0;
+    min-height: 48px;
+  }
+
+  .step > span {
+    margin-bottom: 4px;
+  }
+
+  .step div {
+    height: 48px;
+    justify-content: space-between;
+  }
+
+  .total {
+    white-space: nowrap;
+  }
+
+  .sum {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    text-align: left;
+  }
+
+  .total {
+    font-size: 36px;
+    margin: 0;
+  }
+
+  .book .cta {
+    grid-column: 1/-1;
+    min-height: 52px;
+  }
+
+  .note {
+    margin: 0;
+    text-align: center;
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 481px) and (max-height: 700px) {
+  .note {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    font-size: min(18px,5vw);
+    white-space: nowrap;
+  }
+
+  .sum p:first-child {
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .book .huge {
+    font-size: 34px;
+    top: var(--head);
+  }
+
+  .monthnav {
+    top: var(--head);
+  }
+
+  .monthnav button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .monthnav output {
+    width: 150px;
+    font-size: 20px;
+  }
+
+  .days {
+    height: calc(38*var(--vh));
+  }
+
+  .days button {
+    font-size: 13px;
+  }
+
+  .days button.in i {
+    height: calc(24*var(--vh));
+  }
+
+  .book form {
+    grid-template-columns: auto auto auto;
+    gap: 6px 16px;
+    padding-block: 6px;
+    align-content: center;
+    justify-content: space-between;
+  }
+
+  .pick legend,
+  .step > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .seg button {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .step div {
+    height: 44px;
+  }
+
+  .step button {
+    width: 44px;
+  }
+
+  .sum {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    grid-column: 1/3;
+  }
+
+  .total {
+    font-size: 26px;
+    margin: 0;
+  }
+
+  .note {
+    position: absolute;
+    right: var(--m);
+    bottom: 0;
+    font-size: 17px;
+  }
+}
+
+.monthnav button,
+.step button,
+.days button {
+  transition: background .2s, color .2s, opacity .2s;
+}

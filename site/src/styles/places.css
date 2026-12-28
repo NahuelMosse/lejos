@@ -1,0 +1,1022 @@
+/* Every place is parted along the horizon: `.sky` above it and `.land` below. `--say` shows its words. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: calc(100*var(--vh));
+  overflow: hidden;
+}
+
+.place {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.place.on {
+  visibility: visible;
+}
+
+.sky,
+.land {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.sky {
+  top: 0;
+  height: var(--hy);
+}
+
+.land {
+  top: calc(var(--hy) - 1px);
+  bottom: 0;
+}
+
+.frame {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100*var(--vh));
+}
+
+.land > .frame {
+  top: calc(1px - var(--hy));
+}
+
+.frame img {
+  position: absolute;
+  --h: max(calc(var(--ph,1.04)*100*var(--vh)),var(--minh,0px));
+  height: var(--h);
+  width: auto;
+  max-width: none;
+  top: calc(var(--hy) - var(--h)*var(--at));
+  left: calc((100% - var(--h)*var(--ar,1.5))*var(--px));
+}
+
+.sky > canvas,
+.land > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The colour of the hour, for the text to be read while the picture arrives. */
+.year .sky {
+  background: #a9b7bf;
+}
+
+.year.dark .sky {
+  background: #141f33;
+}
+
+.year .land {
+  background: #3f3b2c;
+}
+
+.said {
+  position: absolute;
+  left: var(--m);
+  top: calc(var(--head) + 2.5*var(--vh));
+  max-width: min(60vw,900px);
+  color: var(--fg,var(--ink));
+  transition: color .5s;
+}
+
+.said h2 {
+  font-size: clamp(44px,min(6.2vw,10.5*var(--vh)),104px);
+}
+
+.said p {
+  margin-top: 12px;
+  font-size: 20px;
+}
+
+.land > canvas+* {
+  color: #fff;
+}
+
+.intro,
+.controls {
+  position: absolute;
+  inset: auto var(--m) calc(3.6*var(--vh));
+  color: #fff;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 40px;
+  align-items: end;
+}
+
+.intro .lead {
+  font-size: clamp(24px,2.3vw,36px);
+  font-weight: 600;
+  line-height: 1.15;
+  max-width: 22ch;
+  text-wrap: balance;
+  grid-row: 1;
+}
+
+.intro .fine {
+  margin-top: 10px;
+  grid-row: 2;
+}
+
+.intro .cta {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(1.8*var(--vh)) 48px;
+  align-items: end;
+}
+
+.hour {
+  grid-column: 1/-1;
+  position: relative;
+  padding-bottom: 26px;
+}
+
+.hour input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  /* The sun passes over the sunset tick. */
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(#fff, #fff) 0 50%/100% 2px no-repeat;
+  cursor: grab;
+  margin: 0;
+}
+
+.hour input:active {
+  cursor: grabbing;
+}
+
+.hour input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sun,#ffd36b);
+  border: 3px solid #fff;
+  transition: background .4s;
+}
+
+.hour input::-moz-range-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sun,#ffd36b);
+  border: 3px solid #fff;
+}
+
+.marks span {
+  position: absolute;
+  top: 50px;
+  left: calc(22px + (100% - 44px)*(var(--h) - 12)/12);
+  transform: translateX(-50%);
+  font-size: 15px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.marks span:first-child {
+  transform: none;
+  left: 0;
+}
+
+.marks span:last-child {
+  transform: none;
+  left: auto;
+  right: 0;
+}
+
+.marks .set {
+  transition: left .5s;
+}
+
+.marks .set::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  width: 2px;
+  height: 16px;
+  background: #fff;
+}
+
+.data {
+  display: flex;
+  gap: 36px;
+}
+
+.data div {
+  min-width: 118px;
+}
+
+.data dt {
+  font-size: 15px;
+  opacity: .86;
+}
+
+.data dd {
+  margin: 0;
+  font: 750 30px/1 "Big Shoulders";
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(12,minmax(44px,1fr));
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.months button {
+  min-height: 48px;
+  font-weight: 550;
+  position: relative;
+  padding: 0;
+}
+
+.months button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(255 255 255/.4);
+  transition: height .25s, background .25s;
+  transform-origin: bottom;
+}
+
+.months button[aria-checked=true]::after {
+  height: 5px;
+  background: var(--straw);
+}
+
+.months button[aria-checked=true] {
+  font-weight: 750;
+}
+
+.months button:not([aria-checked=true]):hover::after {
+  background: #fff;
+}
+
+.data {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.rooms .sky,
+.rooms .land,
+.table .sky,
+.table .land,
+.book .sky,
+.book .land {
+  background: var(--board);
+}
+
+.rooms .box {
+  position: absolute;
+  left: 29vw;
+  right: 0;
+  top: calc(25*var(--vh));
+  bottom: 0;
+  overflow: hidden;
+}
+
+.rooms .box img {
+  top: calc(var(--hy) - 25*var(--vh) - var(--h)*var(--at));
+  opacity: 0;
+  transition: opacity .55s;
+}
+
+.rooms .box img {
+  --minh: 49vw;
+}
+
+.rooms .box img.on {
+  opacity: 1;
+}
+
+.rooms .sky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 29vw;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+}
+
+.ask {
+  position: absolute;
+  left: var(--m);
+  width: calc(29vw - var(--m) - 20px);
+  bottom: 26px;
+  font-size: clamp(34px,3.7vw,64px);
+}
+
+.faces {
+  position: absolute;
+  left: 29vw;
+  right: var(--m);
+  top: var(--head);
+  height: calc(25*var(--vh) - var(--head));
+  display: flex;
+  gap: 3vw;
+  align-items: flex-end;
+}
+
+.faces button {
+  font: 800 min(10vw, calc(25*var(--vh) - 90px))/.8 "Big Shoulders";
+  padding: 0;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  transition: color .3s;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  /* Keeps the tail of the q above the photo. */
+  padding-bottom: .22em;
+}
+
+.faces button[aria-checked=true] {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .faces button:not([aria-checked=true]):hover {
+    color: rgb(23 35 31/.22);
+  }
+}
+
+.roomtext {
+  position: absolute;
+  left: var(--m);
+  width: calc(29vw - var(--m) - 28px);
+  top: 22px;
+  bottom: calc(3.6*var(--vh));
+  display: flex;
+  flex-direction: column;
+}
+
+.roomtext .price {
+  margin-top: 12px;
+}
+
+.price b {
+  font: 800 34px/1 "Big Shoulders";
+  white-space: nowrap;
+}
+
+.roomtext .cta {
+  margin-top: auto;
+  padding: 0 16px;
+}
+
+.table .box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(26*var(--vh));
+  bottom: 0;
+  overflow: hidden;
+}
+
+.table .box img {
+  --minh: 67vw;
+  top: calc(var(--hy) - 26*var(--vh) - var(--h)*var(--at));
+}
+
+.table .huge {
+  position: absolute;
+  left: var(--m);
+  top: var(--head);
+  height: calc(26*var(--vh) - var(--head));
+  display: flex;
+  align-items: flex-end;
+  line-height: .8;
+  padding-bottom: .02em;
+  white-space: nowrap;
+  font-size: min(calc(26*var(--vh) - 90px),(100vw - 2*var(--m) - min(32vw,440px) - 36px)/5.32);
+}
+
+.tabletext {
+  position: absolute;
+  right: var(--m);
+  width: min(32vw,440px);
+  top: var(--head);
+  height: calc(26*var(--vh) - var(--head) - 14px);
+  display: flex;
+  align-items: flex-end;
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  list-style: none;
+  padding: 0;
+}
+
+.strip > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.strip img {
+  --ar: .6667;
+  --minh: 38vw;
+}
+
+.strip img.mirror {
+  display: none;
+}
+
+.out .sky::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 35%;
+  background: linear-gradient(rgb(14 34 66/.62), transparent);
+}
+
+.out .huge {
+  z-index: 2;
+  position: absolute;
+  left: var(--m);
+  top: calc(var(--head) + 1.5*var(--vh));
+  color: #fff;
+  white-space: nowrap;
+  font-size: min(13vw,calc(24*var(--vh)));
+}
+
+/* On the still land: painted on the moving captions it stops a phone's scroll for half a second. */
+.out .land::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(transparent 20%, rgb(18 20 14/.72) 72%);
+}
+
+.caps {
+  z-index: 2;
+}
+
+.caps li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 24px calc(3.6*var(--vh)) var(--m);
+  color: #fff;
+}
+
+.caps li+li {
+  padding-left: 24px;
+}
+
+.caps b {
+  font: 800 clamp(28px, 2.5vw, 42px)/1 "Big Shoulders";
+  margin-bottom: 8px;
+}
+
+.caps span {
+  min-height: 3em;
+  max-width: 27ch;
+}
+
+.road img {
+  --minh: 67vw;
+}
+
+.roadtext {
+  position: absolute;
+  left: var(--m);
+  top: calc(var(--head) + 3*var(--vh));
+  max-width: min(64vw,900px);
+}
+
+.roadtext h2 {
+  font-size: clamp(44px,min(6.2vw,10.5*var(--vh)),104px);
+}
+
+.roadtext p {
+  margin-top: 16px;
+  font-size: 20px;
+  max-width: 44ch;
+}
+
+.ground {
+  position: absolute;
+  inset: 0;
+  perspective: 520px;
+  perspective-origin: 50% 1px;
+  opacity: .92;
+}
+
+.ground b {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1400px;
+  margin-left: -700px;
+  text-align: center;
+  font: 900 205px/1 "Big Shoulders";
+  color: #f6f4ec;
+  white-space: nowrap;
+  transform-origin: 50% 100%;
+  backface-visibility: visible;
+  transition: opacity .2s, visibility .2s;
+}
+
+@media (max-width: 1100px) and (min-width: 761px) and (orientation: landscape) {
+  .data {
+    gap: 20px;
+  }
+
+  .data div {
+    min-width: 96px;
+  }
+
+  .data dd {
+    font-size: 24px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .data {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .roomtext {
+    font-size: 15px;
+    top: 12px;
+  }
+
+  .roomtext .price {
+    line-height: 1.2;
+    margin-top: 8px;
+  }
+
+  .roomtext .price b {
+    display: block;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 761px) {
+  .said p,
+  .roadtext p {
+    font-size: 17px;
+  }
+
+  .roomtext {
+    font-size: 16px;
+    top: 14px;
+  }
+
+  .controls {
+    gap: 8px 40px;
+  }
+
+  .data dd {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) and (min-height: 481px) and (orientation: landscape) {
+  .rooms .box,
+  .faces {
+    left: 36vw;
+  }
+
+  .rooms .sky::after {
+    width: 36vw;
+  }
+
+  .faces button {
+    font-size: min(8.2vw,calc(25*var(--vh) - 90px));
+  }
+
+  .roomtext {
+    width: calc(36vw - var(--m) - 24px);
+  }
+
+  .tabletext {
+    width: 40vw;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .table .huge {
+    font-size: min(calc(26*var(--vh) - 90px),(60vw - 2*var(--m) - 28px)/5.32);
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) and (max-height: 620px) and (min-height: 481px) and (orientation: landscape) {
+  .roomtext {
+    font-size: 14px;
+    line-height: 1.3;
+    top: 8px;
+    bottom: 12px;
+  }
+
+  .roomtext .price {
+    margin-top: 4px;
+    line-height: 1.1;
+  }
+
+  .roomtext .price b {
+    display: inline;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 481px), (max-width: 1100px) and (orientation: portrait) {
+  .said {
+    right: var(--m);
+    max-width: none;
+    top: calc(var(--head) + 8px);
+  }
+
+  .said h2 {
+    font-size: min(12vw,8*var(--vh));
+  }
+
+  .said p {
+    font-size: 17px;
+    margin-top: 8px;
+  }
+
+  .intro {
+    display: block;
+    bottom: calc(3*var(--vh));
+  }
+
+  .intro .cta {
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .intro .lead {
+    font-size: 26px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+    gap: min(14px,1.6*var(--vh));
+    bottom: calc(2.4*var(--vh));
+  }
+
+  .months {
+    grid-template-columns: repeat(6,1fr);
+    grid-row: auto;
+  }
+
+  .data {
+    grid-column: 1;
+    grid-row: auto;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .data div {
+    min-width: 0;
+  }
+
+  .data dt {
+    font-size: 14px;
+  }
+
+  .data dd {
+    font-size: 23px;
+  }
+
+  .months button {
+    min-height: 44px;
+  }
+
+  .rooms .box {
+    left: 0;
+    top: calc(25*var(--vh));
+    bottom: calc(27*var(--vh));
+  }
+
+  .rooms .box img {
+    --ph: .8;
+    top: calc(31*var(--vh) - var(--h)*var(--at));
+  }
+
+  .rooms .box img[data-room=oeste] {
+    --px: .3!important;
+  }
+
+  .rooms .sky::after {
+    display: none;
+  }
+
+  .ask {
+    top: calc(var(--head) + 4px);
+    bottom: auto;
+    width: auto;
+    font-size: min(30px,4*var(--vh));
+  }
+
+  .faces {
+    left: var(--m);
+    right: var(--m);
+    top: auto;
+    height: auto;
+    bottom: calc(31*var(--vh));
+    justify-content: space-between;
+    gap: 0;
+    overflow: visible;
+  }
+
+  .faces button {
+    font-size: min(12.6vw,9*var(--vh));
+    height: auto;
+    -webkit-text-stroke-width: 1.2px;
+  }
+
+  .roomtext {
+    width: auto;
+    right: var(--m);
+    top: calc(18.5*var(--vh));
+    bottom: calc(2.4*var(--vh));
+  }
+
+  .roomtext #roomDesc {
+    min-height: 2.9em;
+  }
+
+  .roomtext .price {
+    margin-top: 4px;
+  }
+
+  .table .box {
+    top: calc(34*var(--vh));
+  }
+
+  .table .box img {
+    --ph: .78;
+    --minh: 0px;
+    --h: calc(78*var(--vh));
+    top: calc(22*var(--vh) - var(--h)*var(--at));
+  }
+
+  .table .huge {
+    top: calc(var(--head) + var(--air));
+    height: auto;
+    font-size: 17vw;
+  }
+
+  .tabletext {
+    left: var(--m);
+    width: auto;
+    top: calc(var(--head) + 17vw + var(--air));
+    height: auto;
+  }
+
+  .strip {
+    width: 312vw;
+    right: auto;
+  }
+
+  .strip img {
+    --minh: 0px;
+  }
+
+  .strip > div > img {
+    --ph: 1.2!important;
+  }
+
+  /* This picture ends above the foot of a phone: its own ground, mirrored, goes on below it. */
+  .strip img.mirror {
+    display: block;
+    top: calc(var(--hy) + var(--h)*(1 - var(--at)) - 1px);
+    transform: scaleY(-1);
+  }
+
+  .out .huge {
+    white-space: normal;
+    font-size: 19vw;
+  }
+
+  .caps li,
+  .caps li+li {
+    padding: 0 24px calc(4*var(--vh)) 20px;
+  }
+
+  .caps b {
+    font-size: 34px;
+  }
+
+  .roadtext {
+    right: var(--m);
+    max-width: none;
+  }
+
+  .roadtext h2 {
+    font-size: 11.5vw;
+  }
+
+  .roadtext p {
+    font-size: 17px;
+  }
+
+  .ground b {
+    font-size: 84px;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 481px) and (max-height: 700px) {
+  .said p {
+    display: none;
+  }
+
+  .intro .fine {
+    font-size: 15px;
+  }
+
+  .rooms .box {
+    bottom: calc(33*var(--vh));
+  }
+
+  .roomtext {
+    top: calc(12.5*var(--vh));
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .said {
+    top: var(--head);
+  }
+
+  .said h2,
+  .roadtext h2 {
+    font-size: 30px;
+  }
+
+  .said p,
+  .roadtext p {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .roadtext {
+    top: calc(var(--head) + 4px);
+  }
+
+  .intro .lead {
+    font-size: 20px;
+    max-width: none;
+  }
+
+  .intro .fine {
+    margin-top: 4px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 4px 20px;
+  }
+
+  .data {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .hour {
+    display: none;
+  }
+
+  .months button {
+    min-height: 44px;
+  }
+
+  .data dd {
+    font-size: 20px;
+    margin-top: 0;
+  }
+
+  .data dt {
+    font-size: 13px;
+  }
+
+  .rooms .box {
+    left: 36vw;
+  }
+
+  .rooms .sky::after {
+    width: 36vw;
+  }
+
+  .faces {
+    left: 36vw;
+  }
+
+  .faces button {
+    font-size: min(9vw,calc(25*var(--vh) - 54px));
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .ask {
+    width: calc(36vw - var(--m) - 16px);
+    font-size: 26px;
+    bottom: 12px;
+  }
+
+  .roomtext {
+    width: calc(36vw - var(--m) - 20px);
+    top: 4px;
+    bottom: 4px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .roomtext .price {
+    margin-top: 0;
+    line-height: 1;
+  }
+
+  .roomtext .price b {
+    display: inline;
+    font-size: 20px;
+  }
+
+  .table .huge {
+    font-size: min(9vw,calc(26*var(--vh) - 54px));
+  }
+
+  .tabletext {
+    width: 54vw;
+    height: calc(26*var(--vh) - var(--head) - 4px);
+    font-size: 13px;
+  }
+
+  .caps b {
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+
+  .caps li,
+  .caps li+li {
+    padding-right: 12px;
+    padding-bottom: 10px;
+    padding-left: 16px;
+  }
+
+  .caps li:first-child {
+    padding-left: var(--m);
+  }
+
+  .out .huge {
+    font-size: min(11vw,20*var(--vh));
+  }
+}
+
+@media (max-height: 480px) and (max-width: 760px) and (orientation: landscape) {
+  .roomtext {
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 350px) {
+  .data dt {
+    font-size: 12.5px;
+  }
+
+  .data dd {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 481px), (max-width: 1100px) and (orientation: portrait) {
+  .marks.late span:last-child {
+    opacity: 0;
+  }
+}

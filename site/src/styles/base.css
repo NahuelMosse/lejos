@@ -1,0 +1,375 @@
+@font-face {
+  font-family: "Big Shoulders";
+  src: url(../../assets/fonts/bigshoulders.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url(../../assets/fonts/monasans.woff2) format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  --vh: 1vh;
+  --hy: calc(66*var(--vh));
+  --board: #eef1ef;
+  --ink: #17231f;
+  --roof: #a8321f;
+  --roof-d: #8a2716;
+  --straw: #e3b04b;
+  --m: clamp(20px,4.2vw,72px);
+  --head: 76px;
+  --huge: clamp(56px,min(10.5vw,17*var(--vh)),190px);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--board);
+  color: var(--ink);
+  font: 450 17px/1.45 "Mona Sans", system-ui, sans-serif;
+  font-synthesis: none;
+  overflow-x: clip;
+}
+
+h2 {
+  font-family: "Big Shoulders";
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+
+p,
+dd,
+li span {
+  text-wrap: pretty;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+}
+
+canvas,
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--straw);
+  outline-offset: 3px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  left: 12px;
+  top: -60px;
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 30px;
+  background: var(--roof);
+  color: #fff;
+  font-weight: 650;
+  font-size: 18px;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 100%;
+  transition: background .2s, transform .2s cubic-bezier(.2, .8, .2, 1);
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+.cta.small {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    background: var(--roof-d);
+    transform: skewX(calc(var(--lean, .15)*-40deg));
+  }
+}
+
+.cta:active {
+  background: var(--roof-d);
+  transform: scaleY(.94);
+  transition-duration: .12s;
+}
+
+.top {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: var(--head);
+  padding: 0 var(--m);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  color: var(--ink);
+  transition: color .4s;
+}
+
+.top[data-tone=light] {
+  color: #fff;
+}
+
+.top .menu {
+  display: none;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: 650;
+  font-size: 16px;
+  transition: background .2s, color .2s;
+}
+
+/* Hidden but keeping its box, and out of the tab order. */
+.top[data-booking] .cta {
+  visibility: hidden;
+}
+
+.top[data-solid] {
+  background: var(--board);
+}
+
+.mark {
+  display: block;
+  width: 104px;
+  height: 44px;
+  transition: opacity .3s;
+}
+
+.mark canvas {
+  width: 104px;
+  height: 44px;
+}
+
+.top[data-big] .mark {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top nav {
+  margin-left: auto;
+  display: flex;
+  gap: 28px;
+}
+
+.top nav a {
+  text-decoration: none;
+  padding: 12px 0;
+  font-weight: 550;
+  font-size: 16px;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px)/0 2px no-repeat;
+  transition: background-size .3s;
+}
+
+.top nav a:hover,
+.top nav a[aria-current] {
+  background-size: 100% 2px;
+}
+
+.huge {
+  font-size: var(--huge);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1100px) and (min-width: 761px) and (orientation: landscape) {
+  .top nav {
+    gap: 18px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 761px) {
+  .cta {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 481px), (max-width: 1100px) and (orientation: portrait) {
+  :root {
+    --hy: calc(56*var(--vh));
+    --head: 64px;
+    /* Room between the header and a title, only where the screen has height to spare. */
+    --air: clamp(6px, calc(6px + (100*var(--vh) - 640px)*.07), 20px);
+    --huge: 15.5vw;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  .top .cta {
+    transition: opacity .3s, background .2s, transform .2s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .top .cta:active {
+    transition-duration: .12s;
+  }
+
+  .top[data-big] .cta {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .top {
+    gap: 8px;
+  }
+
+  /* The red button and «Menú» stay together at the right, whether the button shows or only keeps its box. */
+  .top .cta {
+    margin-left: auto;
+  }
+
+  .top .menu {
+    display: block;
+  }
+
+  .top .cta.small {
+    padding: 0 14px;
+  }
+
+  .top nav {
+    display: none;
+  }
+
+  .top[data-menu] nav {
+    display: flex;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  :root {
+    --head: 52px;
+  }
+
+  body {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .cta {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 0 20px;
+  }
+
+  .top nav {
+    gap: 16px;
+  }
+
+  .top nav a {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-height: 480px) and (max-width: 760px) and (orientation: landscape) {
+  /* The red button and «Menú» stay together at the right, whether the button shows or only keeps its box. */
+  .top .cta {
+    margin-left: auto;
+  }
+
+  .top .menu {
+    display: block;
+  }
+
+  .top nav {
+    display: none;
+  }
+
+  .top[data-menu] nav {
+    display: flex;
+  }
+}
+
+/* Wherever the links are folded behind «Menú», they open as a panel under the header. */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .top nav {
+    position: absolute;
+    top: var(--head);
+    right: var(--m);
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 20px;
+    background: var(--board);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .top nav a {
+    padding: 12px 0;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: .01ms!important;
+  }
+
+  /* The colour alone answers the pointer. */
+  .cta:hover,
+  .cta:active {
+    transform: none;
+  }
+}

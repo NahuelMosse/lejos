@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lejos · Hotel en la estepa de Santa Cruz</title>
+<meta name="description" content="Hotel de nueve habitaciones en la estepa de Santa Cruz, a 110 km de El Calafate. Comidas, salidas y traslados incluidos.">
+<meta name="theme-color" content="#EEF1EF">
+<meta property="og:title" content="Lejos · Hotel en la estepa de Santa Cruz">
+<meta property="og:description" content="Nueve habitaciones, una mesa y nada en el medio, a 110 km de El Calafate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nahuelmosse.github.io/lejos/">
+<meta property="og:image" content="https://nahuelmosse.github.io/lejos/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/styles/base.css">
+<link rel="stylesheet" href="src/styles/places.css">
+<link rel="stylesheet" href="src/styles/booking.css">
+<link rel="stylesheet" href="src/styles/closing.css">
+</head>
+<body>
+<a class="skip" href="#reservar">Ir a reservar</a>
+<header class="top" data-tone="ink">
+  <a class="mark" href="#inicio" aria-label="Lejos, volver al inicio"><canvas width="1" height="1"></canvas></a>
+  <nav id="sections" aria-label="Secciones">
+    <a href="#habitaciones">Habitaciones</a><a href="#mesa">La mesa</a><a href="#afuera">Salidas</a><a href="#llegar">Cómo llegar</a>
+  </nav>
+  <a class="cta small" href="#reservar">Elegir fechas</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sections">Menú</button>
+</header>
+
+<main>
+<h1 class="sr">Lejos, hotel en la estepa de Santa Cruz</h1>
+<div class="track" id="track">
+  <div class="stage" id="stage">
+
+    <section class="place year" id="inicio" data-place="inicio" aria-label="El hotel y el año">
+      <div class="sky">
+        <canvas id="skyCanvas" role="img" aria-label="La palabra Lejos, parada en el horizonte detrás de una casa larga de techo rojo con una fila de álamos que el viento inclina"></canvas>
+        <div class="said" id="said" aria-live="polite"><h2 id="saidBig">Elegí un mes y una hora</h2><p id="saidSmall"></p></div>
+      </div>
+      <div class="land">
+        <canvas id="landCanvas" aria-hidden="true"></canvas>
+        <div class="intro" id="intro">
+          <p class="lead">Un hotel de nueve habitaciones en la estepa de Santa Cruz.</p>
+          <p class="fine">A <span class="whole">110 km</span> de El Calafate. Desde US$ 260 la noche para dos, con todas las comidas.</p>
+          <a class="cta" href="#reservar">Elegir fechas</a>
+        </div>
+        <div class="controls" id="controls">
+          <div class="hour">
+            <input id="hour" type="range" min="12" max="24" step="0.25" aria-label="Hora del día">
+            <div class="marks" aria-hidden="true"><span style="--h:12">12 h</span><span class="set" id="sunset"></span><span style="--h:24">24 h</span></div>
+          </div>
+          <dl class="data">
+            <div><dt>Máxima y mínima</dt><dd id="dTemp"></dd></div>
+            <div><dt>Viento</dt><dd id="dWind"></dd></div>
+            <div><dt>Noche para dos</dt><dd id="dPrice"></dd></div>
+          </dl>
+          <div class="months" id="months" role="radiogroup" aria-label="Mes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="place rooms" id="habitaciones" data-place="habitaciones" aria-label="Habitaciones">
+      <template class="pics">
+        <div class="box">
+          <img data-room="este" src="assets/img/este.webp" alt="Habitación blanca con una ventana a lo ancho de la pared y la estepa afuera" style="--at:.4365;--px:.86">
+          <img data-room="oeste" src="assets/img/oeste.webp" alt="Una persona sentada en el banco de la ventana mira el campo cuando ya se puso el sol" style="--at:.4004;--px:.55">
+          <img data-room="esquina" src="assets/img/esquina.webp" alt="Habitación en esquina con dos ventanas, salamandra y bañera" style="--at:.4395;--px:.6">
+        </div>
+      </template>
+      <div class="sky">
+        <h2 class="ask">¿Para qué lado querés mirar?</h2>
+        <div class="faces" role="radiogroup" aria-label="Habitación"></div>
+      </div>
+      <div class="land">
+        <div class="roomtext"><p id="roomDesc" aria-live="polite"></p><p class="price"><b id="roomPrice"></b> <span id="roomWhen"></span></p>
+        <a class="cta" href="#reservar" id="roomCta">Elegir esta habitación</a></div>
+      </div>
+    </section>
+
+    <section class="place table" id="mesa" data-place="mesa" aria-label="La mesa">
+      <template class="pics"><div class="box"><img src="assets/img/mesa.webp" alt="Huéspedes sirviéndose cordero en una mesa larga, al lado de una ventana baja" style="--at:.387;--px:.4"></div></template>
+      <div class="sky">
+        <h2 class="huge">Una sola mesa</h2>
+        <p class="tabletext">Cordero al horno, papas, pan de la casa y vino patagónico. Desayuno, almuerzo, merienda y cena están en el precio.</p>
+      </div>
+      <div class="land"></div>
+    </section>
+
+    <section class="place out" id="afuera" data-place="afuera" aria-label="Salidas">
+      <template class="pics">
+        <div class="strip">
+          <div><img src="assets/img/v_caballo.webp" alt="Cuatro jinetes en fila, vistos desde el caballo de atrás" style="--at:.6276;--ph:1.1;--px:.42"></div>
+          <div><img src="assets/img/v_caminata.webp" alt="Dos personas caminan lejos; adelante, troncos petrificados" style="--at:.625;--ph:1.1;--px:.62"></div>
+          <div><img src="assets/img/v_guanacos.webp" alt="Tres guanacos, uno mira a la cámara" style="--at:.67;--ph:1.04;--px:.42"><img class="mirror" src="assets/img/v_guanacos.webp" alt="" style="--at:.67;--ph:1.04;--px:.42"></div>
+          <div><img src="assets/img/v_tina.webp" alt="Tina de madera con agua caliente cuando baja el sol" style="--at:.5352;--ph:1.26;--px:.55"></div>
+        </div>
+      </template>
+      <div class="sky"><h2 class="huge">Salís todos los días</h2></div>
+      <div class="land">
+        <ul class="strip caps">
+          <li><b>A caballo</b><span>Tres horas, con guía. No hace falta saber montar.</span></li>
+          <li><b>Al bosque de piedra</b><span>Seis kilómetros a pie entre troncos fósiles.</span></li>
+          <li><b>A ver guanacos</b><span>En camioneta, a primera hora.</span></li>
+          <li><b>A la tina</b><span>Agua a 39&nbsp;grados cuando baja el sol.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="place road" id="llegar" data-place="llegar" aria-label="Cómo llegar">
+      <template class="pics"><img src="assets/img/ruta.webp" alt="Camino de ripio recto hasta el horizonte" style="--at:.5352;--ph:1.26;--px:.5"></template>
+      <div class="sky">
+        <div class="roadtext"><h2>Te buscamos en el aeropuerto de El Calafate</h2>
+        <p>Ida y vuelta, incluido en la estadía. Si venís en auto son 110&nbsp;km, y los últimos 12&nbsp;son de ripio.</p></div>
+      </div>
+      <div class="land"><div class="ground" id="ground" aria-hidden="true"><b>110 KM</b><b>1 H 30</b><b>12 DE RIPIO</b><b>YA SE VE</b></div></div>
+    </section>
+
+    <section class="place book" id="reservar" data-place="reservar" aria-label="Reservar">
+      <div class="sky">
+        <h2 class="huge" id="bookTitle">Elegí tus fechas</h2>
+        <div class="monthnav"><button type="button" id="prevM" data-m="-1" aria-label="Mes anterior">←</button><output id="bookMonth"></output><button type="button" id="nextM" data-m="1" aria-label="Mes siguiente">→</button></div>
+        <div class="days" id="days" role="radiogroup" aria-label="Día de llegada"></div>
+      </div>
+      <div class="land">
+        <form id="form">
+          <fieldset class="pick"><legend>Habitación</legend><div id="bookRooms" class="seg" role="radiogroup" aria-label="Habitación"></div></fieldset>
+          <div class="step"><span id="lN">Noches</span><div><button type="button" data-n="-1" aria-label="Una noche menos">−</button><output id="oN"></output><button type="button" data-n="1" aria-label="Una noche más">+</button></div></div>
+          <div class="step"><span id="lP">Personas</span><div><button type="button" data-p="-1" aria-label="Una persona menos">−</button><output id="oP"></output><button type="button" data-p="1" aria-label="Una persona más">+</button></div></div>
+          <div class="sum"><p id="sumWhen"></p><p class="total" id="total"></p></div>
+          <button class="cta" type="submit"><span>Pedir la reserva</span><span class="done">Listo</span></button>
+          <p class="note" id="note" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<section class="faq" aria-labelledby="faqT">
+  <div class="faqhead"><h2 id="faqT">Antes de venir</h2><img class="guan" src="assets/img/guanaco.webp" alt="Un guanaco mira a quien está leyendo" loading="lazy"></div>
+  <dl>
+    <div><dt>¿Hay internet?</dt><dd>Sí, satelital, en toda la casa. Señal de celular no hay.</dd></div>
+    <div><dt>¿Pueden venir chicos?</dt><dd>Desde los ocho años. En la habitación esquina entra una cama más.</dd></div>
+    <div><dt>¿Qué ropa llevo?</dt><dd>Campera para el viento, todo el año. Botas y guantes te prestamos.</dd></div>
+    <div><dt>¿Y si no como carne?</dt><dd>Avisanos al reservar y cocinamos otra cosa. También sin gluten.</dd></div>
+    <div><dt>¿Puedo cancelar?</dt><dd>Hasta 30&nbsp;días antes devolvemos todo. Después, la mitad.</dd></div>
+    <div><dt>¿Está abierto en invierno?</dt><dd>Todo el año. En julio nieva seguido, y es cuando menos cuesta.</dd></div>
+  </dl>
+</section>
+</main>
+<footer class="foot"><div class="footin">
+  <canvas id="footCanvas" aria-hidden="true"></canvas>
+  <div class="footsky"><p class="bye">Buenas noches.</p></div>
+  <div class="footland"><p>Lejos es un hotel inventado para mostrar cómo trabajamos. Nada de lo que elijas acá se reserva.</p><a class="cta" href="#reservar">Elegir fechas</a></div>
+</div></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
